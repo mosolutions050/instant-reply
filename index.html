@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant lead reply - live demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#0f1115;color:#e9edf2;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:56px 22px 40px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8ea0b5;border:1px solid #2a3140;border-radius:999px;padding:6px 12px;margin-bottom:22px}
+h1{font-size:32px;line-height:1.15;margin:0 0 14px;letter-spacing:-.02em}
+p.lede{font-size:17px;color:#a9b6c6;margin:0 0 24px}
+ul.steps{margin:0 0 24px;padding:0;list-style:none;font-size:15px;color:#a9b6c6}
+ul.steps li{padding-left:22px;position:relative;margin-bottom:8px}
+ul.steps li:before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;background:#4a7cf7}
+form{background:#161a21;border:1px solid #232a36;border-radius:14px;padding:22px}
+label{display:block;font-size:13px;color:#93a2b4;margin:0 0 6px}
+input,textarea{width:100%;background:#0f1115;border:1px solid #2a3140;border-radius:9px;color:#e9edf2;padding:11px 12px;font-size:15px;font-family:inherit;margin-bottom:16px}
+input:focus,textarea:focus{outline:none;border-color:#4a7cf7}
+textarea{min-height:96px;resize:vertical}
+button{width:100%;background:#4a7cf7;color:#fff;border:0;border-radius:9px;padding:13px;font-size:16px;font-weight:600;cursor:pointer}
+button:hover{background:#3d6ae0}
+.done{display:none;background:#16241a;border:1px solid #2b4a33;border-radius:14px;padding:26px}
+.done h2{margin:0 0 8px;font-size:21px}
+.done p{margin:0;color:#a9c6b2}
+.foot{margin-top:26px;font-size:13px;color:#6f7d8f}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Live demo</span>
+  <h1>Every form submission answered in under a minute.</h1>
+  <p class="lede">Fill this in and a reply email arrives before you finish reading this page. That is the whole product: the enquiry is answered instantly, logged to a sheet, and the owner is told.</p>
+  <ul class="steps">
+    <li>You submit the form</li>
+    <li>The reply lands in your inbox</li>
+    <li>The enquiry is logged and the owner is alerted</li>
+  </ul>
+  <form id="f">
+    <label for="n">Your name</label>
+    <input id="n" name="name" required>
+    <label for="e">Your email</label>
+    <input id="e" name="email" type="email" required>
+    <label for="p">Phone (optional)</label>
+    <input id="p" name="phone">
+    <label for="m">What do you need?</label>
+    <textarea id="m" name="message" required></textarea>
+    <button type="submit">Send it and watch your inbox</button>
+  </form>
+  <div class="done" id="d">
+    <h2>Sent. Check your inbox.</h2>
+    <p>The reply is on its way. If it is not there in a minute, look in spam.</p>
+  </div>
+  <p class="foot">Built by Mo Solutions. This demo is public, needs no account, and keeps nothing beyond the test submission.</p>
+</div>
+<script>
+var EP = "https://script.google.com/macros/s/AKfycbyN7sUrSyIhpTjY0rAIP7I6Qx8X5ynsXiSQ2ixWsQnWrzxtF06N-Vl-KyCwKapsRc7g/exec";
+document.getElementById("f").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var body = new URLSearchParams();
+  body.set("name", document.getElementById("n").value);
+  body.set("email", document.getElementById("e").value);
+  body.set("phone", document.getElementById("p").value);
+  body.set("message", document.getElementById("m").value);
+  document.getElementById("f").style.display = "none";
+  document.getElementById("d").style.display = "block";
+  window.scrollTo(0, 0);
+  fetch(EP, { method: "POST", body: body, mode: "cors" }).catch(function () {});
+});
+</script>
+</body>
+</html>
