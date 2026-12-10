@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mo Solutions | Website enquiries answered in under a minute</title>
 <meta name="description" content="Mo Solutions answers website enquiries automatically: the visitor submits a form and gets an email reply in under a minute, while the enquiry is logged and the owner is alerted.">
-<!--<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234a7cf7'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='36' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
---><style>
+<link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/366403375?s=96&v=4">
+<style>
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#0f1115;color:#e9edf2;line-height:1.5}
 .wrap{max-width:640px;margin:0 auto;padding:56px 22px 40px}
@@ -18,66 +18,310 @@ ul.steps li{padding-left:22px;position:relative;margin-bottom:8px}
 ul.steps li:before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;background:#4a7cf7}
 form{background:#161a21;border:1px solid #232a36;border-radius:14px;padding:22px}
 label{display:block;font-size:13px;color:#93a2b4;margin:0 0 6px}
-input,textarea{width:100%;background:#0f1115;border:1px solid #2a3140;border-radius:9px;color:#e9edf2;padding:11px 12px;font-size:15px;font-family:inherit;margin-bottom:16px}
+input,textarea{width:100%;background:#0f1115;border:1px solid #2a3140;border-radius:9px;color:#e9edf2;padding:11px 12px;font-size:15px;font-family:inherit;margin-bottom:6px}
 input:focus,textarea:focus{outline:none;border-color:#4a7cf7}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#c0553f}
 textarea{min-height:96px;resize:vertical}
-button{width:100%;background:#4a7cf7;color:#fff;border:0;border-radius:9px;padding:13px;font-size:16px;font-weight:600;cursor:pointer}
+button{width:100%;background:#4a7cf7;color:#fff;border:0;border-radius:9px;padding:13px;font-size:16px;font-weight:600;cursor:pointer;margin-top:10px}
 button:hover{background:#3d6ae0}
-.done{display:none;background:#16241a;border:1px solid #2b4a33;border-radius:14px;padding:26px}
-.done h2{margin:0 0 8px;font-size:21px}
-.done p{margin:0;color:#a9c6b2}
+button:disabled{background:#2a3140;color:#8b98a9;cursor:default}
+.field{margin-bottom:14px}
+.err{color:#e08a76;font-size:13px;margin:0 0 4px}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.state{display:none;border-radius:14px;padding:26px}
+.state h2{margin:0 0 8px;font-size:21px}
+.state p{margin:0 0 10px}
+#s-ok{background:#16241a;border:1px solid #2b4a33}
+#s-ok p{color:#a9c6b2}
+#s-partial{background:#241f14;border:1px solid #4a3f2b}
+#s-partial p{color:#cfc0a2}
+#s-fail{background:#241618;border:1px solid #4a2b31}
+#s-fail p{color:#d3b3b8}
+#s-sending{background:#161a21;border:1px solid #232a36}
+#s-sending p{color:#a9b6c6}
+.state a{color:#8fb4ff}
+.state button{margin-top:6px}
 .foot{margin-top:30px;padding-top:20px;border-top:1px solid #232a36;font-size:13px;color:#8b98a9}
 .foot p{margin:0 0 6px}
 .foot a{color:#8ea0b5;text-decoration:none;border-bottom:1px solid #2a3140}
 .foot a:hover{color:#e9edf2}
+img[alt="Mo Solutions"]{border-radius:50%}
 </style>
-<style>img[alt="Mo Solutions"]{border-radius:50%}</style></style><link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/366403375?s=96&v=4"></head>
+</head>
 <body>
 <div class="wrap">
-<img src="https://avatars.githubusercontent.com/u/366403375?s=144&v=4" alt="Mo Solutions" style="display:block;width:72px;height:72px;margin:0 0 20px">  <span class="tag">Instant reply</span>
-  <h1>Every form submission answered in under a minute.</h1>
-  <p class="lede">Fill this in and a reply email arrives before you finish reading this page. That is the whole service: the enquiry is answered instantly, logged to a sheet, and the owner is told.</p>
-  <ul class="steps">
-    <li>You submit the form</li>
-    <li>The reply lands in your inbox</li>
-    <li>The enquiry is logged and the owner is alerted</li>
-  </ul>
-  <form id="f">
+<img src="https://avatars.githubusercontent.com/u/366403375?s=144&v=4" alt="Mo Solutions" style="display:block;width:72px;height:72px;margin:0 0 20px">
+<span class="tag">Instant reply</span>
+<h1>Every form submission answered in under a minute.</h1>
+<p class="lede">Fill this in and a reply email arrives before you finish reading this page. That is the whole service: the enquiry is answered instantly, logged to a sheet, and the owner is told.</p>
+<ul class="steps">
+  <li>You submit the form</li>
+  <li>The reply lands in your inbox</li>
+  <li>The enquiry is logged and the owner is alerted</li>
+</ul>
+
+<form id="f" novalidate>
+  <div class="field">
     <label for="n">Your name</label>
-    <input id="n" name="name" required>
+    <input id="n" name="name" maxlength="120" autocomplete="name">
+    <p class="err" id="err-n" hidden>Please enter your name.</p>
+  </div>
+  <div class="field">
     <label for="e">Your email</label>
-    <input id="e" name="email" type="email" required>
+    <input id="e" name="email" type="email" maxlength="200" autocomplete="email" inputmode="email">
+    <p class="err" id="err-e" hidden>Please enter a valid email address, like name@company.com.</p>
+  </div>
+  <div class="field">
     <label for="p">Phone (optional)</label>
-    <input id="p" name="phone">
+    <input id="p" name="phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel">
+    <p class="err" id="err-p" hidden>Please enter a valid phone number, or leave it empty.</p>
+  </div>
+  <div class="field">
     <label for="m">What do you need?</label>
-    <textarea id="m" name="message" required></textarea>
-    <button type="submit">Send it and watch your inbox</button>
-  </form>
-  <div class="done" id="d">
-    <h2>Sent. Check your inbox.</h2>
-    <p>The reply is on its way. If it is not there in a minute, look in spam.</p>
+    <textarea id="m" name="message" maxlength="2000"></textarea>
+    <p class="err" id="err-m" hidden>Please tell us what you need.</p>
   </div>
-  <div class="foot">
-    <p>Mo Solutions &middot; <a href="mailto:mosolutions050@gmail.com">mosolutions050@gmail.com</a></p>
-    <p>The form on this page is real: it emails the reply you see and records the enquiry. Please use a test submission rather than a real enquiry.</p>
-    <p>Privacy: the name, email and message you enter are used to send that reply and are kept only as a record of the enquiry. Nothing else is collected.</p>
-    <p>Terms: this page is a working demonstration of the service. It is provided as it is, and no service is promised until it is agreed in writing.</p>
+  <div class="hp" aria-hidden="true">
+    <label for="company">Company website</label>
+    <input id="company" name="company" tabindex="-1" autocomplete="off">
   </div>
+  <button type="submit" id="send">Send it and watch your inbox</button>
+  <p class="err" id="err-send" hidden></p>
+</form>
+
+<div class="state" id="s-sending">
+  <h2>Sending.</h2>
+  <p>Waiting for the server to confirm your message arrived.</p>
 </div>
+
+<div class="state" id="s-ok">
+  <h2>Sent. Check your inbox.</h2>
+  <p>The reply is on its way. If it is not there in a minute, look in spam.</p>
+</div>
+
+<div class="state" id="s-partial">
+  <h2 id="partial-h">Your message is saved.</h2>
+  <p id="partial-p">The automatic reply could not go out just now, but your enquiry is recorded and a person will come back to you.</p>
+  <p>If it is urgent, write to <a id="partial-mail" href="mailto:mosolutions050@gmail.com">mosolutions050@gmail.com</a>.</p>
+</div>
+
+<div class="state" id="s-fail">
+  <h2>We could not confirm that your message went through.</h2>
+  <p>Nothing is lost. Send the same message to us directly and we will answer:</p>
+  <p><a id="fail-mail" href="mailto:mosolutions050@gmail.com">Email us with this message already written</a><span id="fail-tel"></span></p>
+  <p id="fail-why"></p>
+  <button type="button" id="retry">Try again</button>
+</div>
+
+<div class="foot">
+  <p>Mo Solutions &middot; <a href="mailto:mosolutions050@gmail.com">mosolutions050@gmail.com</a></p>
+  <p>The form on this page is real: it emails the reply you see and records the enquiry. Please use a test submission rather than a real enquiry.</p>
+  <p>Privacy: the name, email and message you enter are used to send that reply and are kept only as a record of the enquiry. Nothing else is collected.</p>
+  <p>Terms: this page is a working demonstration of the service. It is provided as it is, and no service is promised until it is agreed in writing.</p>
+</div>
+</div>
+
 <script>
 var EP = "https://script.google.com/macros/s/AKfycbyN7sUrSyIhpTjY0rAIP7I6Qx8X5ynsXiSQ2ixWsQnWrzxtF06N-Vl-KyCwKapsRc7g/exec";
-document.getElementById("f").addEventListener("submit", function (ev) {
+var CONTACT = "mosolutions050@gmail.com";
+var PUBLISHED_PHONE = ""; // left empty on purpose: putting a personal number on a public page is Ahmed's call
+var TIMEOUT_MS = 20000;
+var MIN_FILL_MS = 1200;
+
+var el = function (id) { return document.getElementById(id); };
+var form = el("f");
+var startedAt = Date.now();
+var ref = makeRef();
+var states = ["s-sending", "s-ok", "s-partial", "s-fail"];
+
+// Self-test switch so the failure and partial screens can be exercised in production
+// without breaking the page: ?selftest=fail or ?selftest=partial
+var SELFTEST = (function () {
+  var m = /[?&]selftest=([a-z]+)/.exec(location.search);
+  return m ? m[1] : "";
+})();
+
+function makeRef() {
+  try {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  } catch (e) {}
+  return "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+}
+
+function show(id) {
+  for (var i = 0; i < states.length; i++) el(states[i]).style.display = "none";
+  if (id) el(id).style.display = "block";
+}
+
+function fieldError(key, on) {
+  el("err-" + key).hidden = !on;
+  var input = el(key);
+  if (on) input.setAttribute("aria-invalid", "true");
+  else input.removeAttribute("aria-invalid");
+}
+
+function validEmail(v) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+}
+
+function validPhone(v) {
+  if (!v) return true;
+  var digits = v.replace(/[^0-9]/g, "");
+  return digits.length >= 7 && digits.length <= 15;
+}
+
+function readForm() {
+  return {
+    name: el("n").value.trim(),
+    email: el("e").value.trim(),
+    phone: el("p").value.trim(),
+    message: el("m").value.trim(),
+    company: el("company").value
+  };
+}
+
+function mailtoHref(v) {
+  var subject = "Website enquiry from " + (v.name || "the form on your site");
+  var body = "Name: " + v.name + "\nEmail: " + v.email + "\nPhone: " + v.phone + "\n\n" + v.message;
+  return "mailto:" + CONTACT + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+}
+
+function failScreen(v, why) {
+  el("fail-mail").href = mailtoHref(v);
+  el("fail-why").textContent = why || "";
+  var tel = el("fail-tel");
+  if (PUBLISHED_PHONE) {
+    tel.innerHTML = " or call <a href=\"tel:" + PUBLISHED_PHONE.replace(/[^+0-9]/g, "") + "\">" + PUBLISHED_PHONE + "</a>";
+  } else {
+    tel.innerHTML = "";
+  }
+  show("s-fail");
+}
+
+function partialScreen(v, mode) {
+  el("partial-mail").href = mailtoHref(v);
+  if (mode === "unknown") {
+    el("partial-h").textContent = "Your message reached us.";
+    el("partial-p").textContent = "It is recorded. This page could not confirm that the automatic reply went out, so check your spam folder; if it is not there, write to us directly.";
+  } else {
+    el("partial-h").textContent = "Your message is saved.";
+    el("partial-p").textContent = "The automatic reply could not go out just now, but your enquiry is recorded and a person will come back to you.";
+  }
+  show("s-partial");
+}
+
+// The POST answer is the primary confirmation. If it cannot be read, ask the
+// server directly whether the ref it was given is now in the sheet.
+function confirmRef(ref) {
+  return fetch(EP + "?check=" + encodeURIComponent(ref), { method: "GET", mode: "cors" })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { return !!(d && d.ok === true && d.found === true); })
+    .catch(function () { return false; });
+}
+
+form.addEventListener("submit", function (ev) {
   ev.preventDefault();
+  el("err-send").hidden = true;
+
+  var v = readForm();
+  fieldError("n", false); fieldError("e", false); fieldError("p", false); fieldError("m", false);
+
+  // Spam trap: hidden field filled, or submitted faster than a person could type
+  if (v.company.trim() !== "" || (Date.now() - startedAt) < MIN_FILL_MS) {
+    failScreen(v, "Please send it to us directly.");
+    return;
+  }
+
+  var bad = false;
+  if (!v.name) { fieldError("n", true); bad = true; }
+  if (!validEmail(v.email)) { fieldError("e", true); bad = true; }
+  if (!validPhone(v.phone)) { fieldError("p", true); bad = true; }
+  if (!v.message) { fieldError("m", true); bad = true; }
+  if (bad) {
+    el("err-send").textContent = "Check the fields marked above and send again.";
+    el("err-send").hidden = false;
+    var first = form.querySelector('[aria-invalid="true"]');
+    if (first) first.focus();
+    return;
+  }
+
+  el("send").disabled = true;
+  show("s-sending");
+
   var body = new URLSearchParams();
-  body.set("name", document.getElementById("n").value);
-  body.set("email", document.getElementById("e").value);
-  body.set("phone", document.getElementById("p").value);
-  body.set("message", document.getElementById("m").value);
-  document.getElementById("f").style.display = "none";
-  document.getElementById("d").style.display = "block";
-  window.scrollTo(0, 0);
-  fetch(EP, { method: "POST", body: body, mode: "cors" }).catch(function () {});
+  body.set("name", v.name);
+  body.set("email", v.email);
+  body.set("phone", v.phone);
+  body.set("message", v.message);
+  body.set("company", "");
+  body.set("ref", ref);
+
+  var url = EP;
+  if (SELFTEST === "fail") url = "https://script.google.com/macros/s/selftest-broken/exec";
+  if (SELFTEST === "partial") url = EP + "?selftest=partial";
+
+  var ctrl = null;
+  var timer = null;
+  var opts = { method: "POST", body: body, mode: "cors" };
+  if (window.AbortController) {
+    ctrl = new AbortController();
+    opts.signal = ctrl.signal;
+    timer = setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS);
+  }
+
+  fetch(url, opts)
+    .then(function (res) {
+      return res.text().then(function (txt) {
+        var data = null;
+        try { data = JSON.parse(txt); } catch (e) {}
+        return { status: res.status, data: data };
+      });
+    })
+    .then(function (r) {
+      if (timer) clearTimeout(timer);
+      if (r.data && r.data.ok === true) {
+        if (r.data.replied === true) show("s-ok");
+        else partialScreen(v, "noreply");
+      } else if (r.data && r.data.ok === false) {
+        if (r.data.code === "rejected") failScreen(v, "Please send it to us directly.");
+        else failScreen(v, "The server did not record it.");
+      } else {
+        failScreen(v, "The server did not answer in a way we could read.");
+      }
+      el("send").disabled = false;
+    })
+    .catch(function (err) {
+      if (timer) clearTimeout(timer);
+      el("send").disabled = false;
+      var why = err && err.name === "AbortError"
+        ? "The server did not answer within 20 seconds."
+        : "The page could not read the server's answer.";
+      confirmRef(ref).then(function (found) {
+        if (found) {
+          partialScreen(v, "unknown");
+          return;
+        }
+        setTimeout(function () {
+          confirmRef(ref).then(function (again) {
+            if (again) partialScreen(v, "unknown");
+            else failScreen(v, why);
+          });
+        }, 4000);
+      });
+    });
 });
+
+el("retry").addEventListener("click", function () {
+  show(null);
+  form.style.display = "block";
+  el("send").disabled = false;
+  startedAt = Date.now() - MIN_FILL_MS - 1;
+});
+
+if (SELFTEST) {
+  // keep the self-test from being mistaken for the real thing
+  document.title = "Self test | " + document.title;
+}
 </script>
 </body>
 </html>
