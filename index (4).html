@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mo Solutions | How your website enquiries get answered</title>
+<meta name="description" content="A short set of questions about your business and what happens after someone fills in the form on your website. The answers come to Mo Solutions by email, and you get a reply.">
+<link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/366403375?s=96&v=4">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#0f1115;color:#e9edf2;line-height:1.55;font-size:16px}
+a{color:#8fb4ff}
+.wrap{max-width:680px;margin:0 auto;padding:0 22px 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#e9edf2;font-weight:600;letter-spacing:-.01em}
+.brand img{width:34px;height:34px;border-radius:50%;display:block}
+.brand span{font-size:15px}
+.top nav{display:flex;gap:18px;font-size:14px}
+.top nav a{color:#93a2b4;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.top nav a:hover{color:#e9edf2;border-bottom-color:#2a3140}
+header.hero{padding:34px 0 10px}
+.eyebrow{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8ea0b5;border:1px solid #2a3140;border-radius:999px;padding:5px 11px;margin-bottom:20px}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:0 0 16px;font-weight:650}
+p.lede{font-size:17px;color:#a9b6c6;margin:0 0 12px;max-width:36em}
+section.how{padding:26px 0 6px;border-top:1px solid #1c222c;margin-top:30px}
+h2{font-size:20px;letter-spacing:-.01em;margin:0 0 12px;font-weight:650}
+section.how p{color:#a9b6c6;margin:0 0 12px}
+form{margin-top:26px}
+fieldset{border:0;padding:0;margin:0 0 6px}
+legend{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7f8ea1;padding:0 8px 0 0;margin:0 0 14px}
+.grp legend{background:#0f1115;padding:0 8px;margin-left:-4px}
+.grp{background:#141821;border:1px solid #232a36;border-radius:14px;padding:20px 18px 6px;margin-bottom:18px}
+.grp legend{margin-bottom:8px}
+.field{margin-bottom:16px}
+label{display:block;font-size:14px;color:#c3cedb;margin:0 0 6px;font-weight:500}
+.hint{font-size:13px;color:#7f8ea1;margin:-2px 0 7px}
+input,textarea,select{width:100%;background:#0f1115;border:1px solid #2a3140;border-radius:9px;color:#e9edf2;padding:12px 12px;font-size:16px;font-family:inherit;line-height:1.35}
+select{appearance:none;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238ea0b5' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#4a7cf7;box-shadow:0 0 0 3px rgba(74,124,247,.16)}
+input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="true"]{border-color:#c0553f}
+.err{color:#e08a76;font-size:13px;margin:6px 0 0}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+button{width:100%;background:#4a7cf7;color:#fff;border:0;border-radius:10px;padding:15px;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+button:hover{background:#3d6ae0}
+button:disabled{background:#2a3140;color:#8b98a9;cursor:default}
+.finenote{font-size:13px;color:#7f8ea1;margin:12px 0 0}
+.state{display:none;border-radius:14px;padding:24px;margin-top:26px}
+.state h2{margin:0 0 10px;font-size:20px}
+.state p{margin:0 0 10px}
+.state .btnlink{display:inline-block;margin-top:8px;color:#8fb4ff}
+#s-sending{background:#141821;border:1px solid #232a36}
+#s-sending p{color:#a9b6c6}
+#s-ok{background:#15231b;border:1px solid #2b4a33}
+#s-ok p{color:#a9c6b2}
+#s-ok strong{color:#d5e8db;font-weight:600}
+#s-partial{background:#241f14;border:1px solid #4a3f2b}
+#s-partial p{color:#cfc0a2}
+#s-fail{background:#241618;border:1px solid #4a2b31}
+#s-fail p{color:#d3b3b8}
+#s-fail button{margin-top:14px;background:#2a3140;color:#e9edf2}
+#s-fail button:hover{background:#333c4d}
+.foot{margin-top:40px;padding-top:22px;border-top:1px solid #1c222c;font-size:13px;color:#8b98a9}
+.foot p{margin:0 0 8px}
+.foot a{color:#8ea0b5;text-decoration:none;border-bottom:1px solid #2a3140}
+.foot a:hover{color:#e9edf2}
+@media (max-width:520px){
+  h1{font-size:27px}
+  .wrap{padding:0 16px 44px}
+  .top nav{gap:14px;font-size:13px}
+  .grp{padding:18px 14px 4px}
+  p.lede{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a class="brand" href="/"><img src="https://avatars.githubusercontent.com/u/366403375?s=96&v=4" alt=""><span>Mo Solutions</span></a>
+    <nav>
+      <a href="#questions">Questions</a>
+      <a href="/demo">See it working</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <span class="eyebrow">Consultation</span>
+    <h1>Let's look at what happens after someone fills in the form on your site.</h1>
+    <p class="lede">A short set of questions about your business and how a new enquiry reaches you. Your answers come to me by email, and I reply with what I would change, if anything.</p>
+    <p class="lede">Nothing is sold on this page, and there are no prices on it.</p>
+  </header>
+
+  <section class="how">
+    <h2>What this is about</h2>
+    <p>When a homeowner fills in the form on a service business's website, the reply usually waits until somebody checks the inbox. That wait is the whole subject of this page.</p>
+    <p>The service I build answers that enquiry within a minute, in the business's own words, and tells the owner it arrived. Before I suggest anything for your business, I want to know how it works for you today.</p>
+    <p>You can see it working here: <a href="/demo">see it working</a>.</p>
+  </section>
+
+  <form id="questions" novalidate>
+    <fieldset class="grp">
+      <legend>1 &middot; Your business</legend>
+
+      <div class="field">
+        <label for="business">Business name</label>
+        <input id="business" name="business" maxlength="160" autocomplete="organization">
+        <p class="err" id="err-business" hidden>Please enter your business name.</p>
+      </div>
+
+      <div class="field">
+        <label for="website">Website address</label>
+        <p class="hint">The site with the form on it.</p>
+        <input id="website" name="website" maxlength="200" autocomplete="url" inputmode="url" placeholder="yourbusiness.com">
+        <p class="err" id="err-website" hidden>Please enter your website address.</p>
+      </div>
+
+      <div class="field">
+        <label for="trade">What kind of work do you do?</label>
+        <input id="trade" name="trade" maxlength="120" placeholder="Roofing, plumbing, landscaping, cleaning…">
+      </div>
+
+      <div class="field">
+        <label for="area">Where do you work?</label>
+        <input id="area" name="area" maxlength="120" placeholder="City and state">
+      </div>
+    </fieldset>
+
+    <fieldset class="grp">
+      <legend>2 &middot; What happens to a new enquiry</legend>
+
+      <div class="field">
+        <label for="route">When someone fills in the form on your site, where does it land?</label>
+        <select id="route" name="route">
+          <option value="">Choose one</option>
+          <option>My own email inbox</option>
+          <option>A shared or office inbox</option>
+          <option>A dashboard or CRM I log into</option>
+          <option>It goes somewhere I am not sure about</option>
+        </select>
+        <p class="err" id="err-route" hidden>Please choose the closest answer.</p>
+      </div>
+
+      <div class="field">
+        <label for="who">Who answers a new enquiry?</label>
+        <select id="who" name="who">
+          <option value="">Choose one</option>
+          <option>Me</option>
+          <option>Someone on my team</option>
+          <option>Whoever is free at the time</option>
+          <option>Nobody in particular</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="volume">How often does a form come in?</label>
+        <select id="volume" name="volume">
+          <option value="">Choose one</option>
+          <option>A few times a year</option>
+          <option>About once a month</option>
+          <option>A few times a week</option>
+          <option>Most days</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="pain">What is the slowest part of answering a new enquiry?</label>
+        <p class="hint">The part that actually delays you, not the whole process.</p>
+        <textarea id="pain" name="pain" maxlength="2000" placeholder="e.g. I only see the form email when I check at night, and by then they have called someone else."></textarea>
+        <p class="err" id="err-pain" hidden>Please write a line or two about this.</p>
+      </div>
+    </fieldset>
+
+    <fieldset class="grp">
+      <legend>3 &middot; Where to send the reply</legend>
+
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" maxlength="120" autocomplete="name">
+        <p class="err" id="err-name" hidden>Please enter your name.</p>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" maxlength="200" autocomplete="email" inputmode="email">
+        <p class="err" id="err-email" hidden>Please enter a valid email address, like name@company.com.</p>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone (optional)</label>
+        <p class="hint">Only if you would rather talk than email.</p>
+        <input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel">
+        <p class="err" id="err-phone" hidden>Please enter a valid phone number, or leave it empty.</p>
+      </div>
+    </fieldset>
+
+    <div class="hp" aria-hidden="true">
+      <label for="company">Company</label>
+      <input id="company" name="company" tabindex="-1" autocomplete="off">
+    </div>
+
+    <button type="submit" id="send">Send my answers</button>
+    <p class="finenote">Your answers go to mosolutions050@gmail.com and are kept as a record of this enquiry. No newsletter, no list, nothing else.</p>
+    <p class="err" id="err-send" hidden></p>
+  </form>
+
+  <div class="state" id="s-sending" role="status" aria-live="polite">
+    <h2>Sending.</h2>
+    <p>Waiting for the server to confirm your answers arrived.</p>
+  </div>
+
+  <div class="state" id="s-ok" role="status" aria-live="polite">
+    <h2>Thank you. Your answers are in.</h2>
+    <p>They are saved and a copy has gone to my inbox. I will reply to <strong id="ok-email"></strong>.</p>
+    <p>If you want to add anything in the meantime, write to <a href="mailto:mosolutions050@gmail.com">mosolutions050@gmail.com</a>.</p>
+  </div>
+
+  <div class="state" id="s-partial" role="status" aria-live="polite">
+    <h2>Your answers are saved.</h2>
+    <p>They are recorded, but the email copy did not go out just now. A reply may take a little longer; you can also write to <a href="mailto:mosolutions050@gmail.com">mosolutions050@gmail.com</a>.</p>
+  </div>
+
+  <div class="state" id="s-fail" role="alert">
+    <h2>That did not go through.</h2>
+    <p>Nothing is lost. The same answers can go by email, already written:</p>
+    <p><a id="fail-mail" href="mailto:mosolutions050@gmail.com">Email the answers to mosolutions050@gmail.com</a></p>
+    <p id="fail-why"></p>
+    <button type="button" id="retry">Try again</button>
+  </div>
+
+  <div class="foot">
+    <p><a href="/">Mo Solutions</a> &middot; <a href="mailto:mosolutions050@gmail.com">mosolutions050@gmail.com</a></p>
+    <p>Privacy: the name, business, email, phone and answers you enter are used to reply to you and are kept as a record of this enquiry. Nothing else is collected.</p>
+    <p>No prices are shown on this page and nothing is charged here.</p>
+  </div>
+</div>
+
+<script>
+var EP = "https://script.google.com/macros/s/AKfycbzE4-6PhnpRdKGh3gfXTaaHy6-BzyxveRKPsFjknTfTkwa6uyPLN23-atQ0b1jJqiWB/exec";
+var CONTACT = "mosolutions050@gmail.com";
+var TIMEOUT_MS = 20000;
+var MIN_FILL_MS = 1500;
+
+var el = function (id) { return document.getElementById(id); };
+var form = el("questions");
+var startedAt = Date.now();
+var ref = makeRef();
+var states = ["s-sending", "s-ok", "s-partial", "s-fail"];
+var required = ["business", "website", "route", "pain", "name", "email"];
+
+function makeRef() {
+  try {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  } catch (e) {}
+  return "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+}
+
+function show(id) {
+  for (var i = 0; i < states.length; i++) el(states[i]).style.display = "none";
+  if (id) el(id).style.display = "block";
+}
+
+function fieldError(key, on) {
+  var box = el("err-" + key);
+  if (box) box.hidden = !on;
+  var input = el(key);
+  if (!input) return;
+  if (on) input.setAttribute("aria-invalid", "true");
+  else input.removeAttribute("aria-invalid");
+}
+
+function validEmail(v) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+}
+
+function validPhone(v) {
+  if (!v) return true;
+  var digits = v.replace(/[^0-9]/g, "");
+  return digits.length >= 7 && digits.length <= 15;
+}
+
+function readForm() {
+  return {
+    business: el("business").value.trim(),
+    website: el("website").value.trim(),
+    trade: el("trade").value.trim(),
+    area: el("area").value.trim(),
+    route: el("route").value,
+    who: el("who").value,
+    volume: el("volume").value,
+    pain: el("pain").value.trim(),
+    name: el("name").value.trim(),
+    email: el("email").value.trim(),
+    phone: el("phone").value.trim(),
+    company: el("company").value
+  };
+}
+
+function mailtoHref(v) {
+  var subject = "Consultation form: " + (v.business || v.name || "website enquiry");
+  var body = [
+    "Business: " + v.business,
+    "Website: " + v.website,
+    "Trade: " + v.trade,
+    "Area: " + v.area,
+    "Where enquiries land now: " + v.route,
+    "Who answers: " + v.who,
+    "How often a form comes in: " + v.volume,
+    "",
+    "Slowest part of answering a new enquiry:",
+    v.pain,
+    "",
+    "Name: " + v.name,
+    "Email: " + v.email,
+    "Phone: " + v.phone
+  ].join("\n");
+  return "mailto:" + CONTACT + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+}
+
+function failScreen(v, why) {
+  el("fail-mail").href = mailtoHref(v);
+  el("fail-why").textContent = why || "";
+  show("s-fail");
+}
+
+function confirmRef(ref) {
+  return fetch(EP + "?check=" + encodeURIComponent(ref), { method: "GET", mode: "cors" })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { return !!(d && d.ok === true && d.found === true); })
+    .catch(function () { return false; });
+}
+
+form.addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  el("err-send").hidden = true;
+
+  var v = readForm();
+  for (var i = 0; i < required.length; i++) fieldError(required[i], false);
+  fieldError("phone", false);
+
+  // Spam trap: a hidden field that only a script would fill, or a form sent
+  // faster than a person could read it.
+  if (v.company.trim() !== "" || (Date.now() - startedAt) < MIN_FILL_MS) {
+    failScreen(v, "Please send it to us directly.");
+    return;
+  }
+
+  var bad = false;
+  if (!v.business) { fieldError("business", true); bad = true; }
+  if (!v.website) { fieldError("website", true); bad = true; }
+  if (!v.route) { fieldError("route", true); bad = true; }
+  if (!v.pain) { fieldError("pain", true); bad = true; }
+  if (!v.name) { fieldError("name", true); bad = true; }
+  if (!validEmail(v.email)) { fieldError("email", true); bad = true; }
+  if (!validPhone(v.phone)) { fieldError("phone", true); bad = true; }
+  if (bad) {
+    el("err-send").textContent = "Check the questions marked above and send again.";
+    el("err-send").hidden = false;
+    var first = form.querySelector('[aria-invalid="true"]');
+    if (first) first.focus();
+    return;
+  }
+
+  el("send").disabled = true;
+  show("s-sending");
+
+  var body = new URLSearchParams();
+  body.set("ref", ref);
+  body.set("business", v.business);
+  body.set("website", v.website);
+  body.set("trade", v.trade);
+  body.set("area", v.area);
+  body.set("route", v.route);
+  body.set("who", v.who);
+  body.set("volume", v.volume);
+  body.set("pain", v.pain);
+  body.set("name", v.name);
+  body.set("email", v.email);
+  body.set("phone", v.phone);
+  body.set("company", "");
+  body.set("page", location.href);
+
+  var ctrl = null;
+  var timer = null;
+  var opts = { method: "POST", body: body, mode: "cors" };
+  if (window.AbortController) {
+    ctrl = new AbortController();
+    opts.signal = ctrl.signal;
+    timer = setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS);
+  }
+
+  fetch(EP, opts)
+    .then(function (res) {
+      return res.text().then(function (txt) {
+        var data = null;
+        try { data = JSON.parse(txt); } catch (e) {}
+        return { status: res.status, data: data };
+      });
+    })
+    .then(function (r) {
+      if (timer) clearTimeout(timer);
+      el("send").disabled = false;
+      if (r.data && r.data.ok === true) {
+        el("ok-email").textContent = v.email;
+        if (r.data.notified === true) show("s-ok");
+        else show("s-partial");
+      } else if (r.data && r.data.ok === false) {
+        failScreen(v, r.data.code === "rejected"
+          ? "The server would not take the answers as they are."
+          : "The server did not record them.");
+      } else {
+        failScreen(v, "The server did not answer in a way we could read.");
+      }
+    })
+    .catch(function (err) {
+      if (timer) clearTimeout(timer);
+      el("send").disabled = false;
+      var why = err && err.name === "AbortError"
+        ? "The server did not answer within 20 seconds."
+        : "The page could not read the server's answer.";
+      confirmRef(ref).then(function (found) {
+        if (found) { show("s-partial"); return; }
+        setTimeout(function () {
+          confirmRef(ref).then(function (again) {
+            if (again) show("s-partial");
+            else failScreen(v, why);
+          });
+        }, 4000);
+      });
+    });
+});
+
+el("retry").addEventListener("click", function () {
+  show(null);
+  form.style.display = "block";
+  el("send").disabled = false;
+  startedAt = Date.now() - MIN_FILL_MS - 1;
+});
+</script>
+</body>
+</html>
